@@ -18,6 +18,7 @@ export function Footer() {
 
   const legal = [
     { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Cookies Policy', href: '/cookies-policy' },
     { label: 'Terms & Conditions', href: '/terms-and-conditions' },
     { label: 'Complaints Procedure', href: '/complaints-procedure' },
   ]
