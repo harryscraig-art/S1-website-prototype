@@ -4,6 +4,7 @@ import { Geist } from 'next/font/google'
 import { ThemeProvider } from 'next-themes'
 import { AnimatedBackground } from '@/components/animated-background'
 import { CookieConsentBanner } from '@/components/cookie-consent-banner'
+import { AnalyticsWrapper } from '@/components/analytics-wrapper'
 import './globals.css'
 
 const geistSans = Geist({ variable: '--font-sans', subsets: ['latin'] })
@@ -252,8 +253,8 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           {children}
           <CookieConsentBanner />
+          <AnalyticsWrapper />
         </ThemeProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )

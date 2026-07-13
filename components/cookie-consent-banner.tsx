@@ -4,24 +4,39 @@ import { useEffect, useState } from 'react'
 
 export function CookieConsentBanner() {
   const [isVisible, setIsVisible] = useState(false)
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
+    setMounted(true)
     // Check if user has already made a choice
     const hasConsented = localStorage.getItem('cookie-consent')
     if (!hasConsented) {
       setIsVisible(true)
+      // Disable analytics script until user consents
+      window.dataLayer = window.dataLayer || []
+      window['ga-disable-G-XXXXXXXX'] = true
     }
   }, [])
 
   const handleAccept = () => {
     localStorage.setItem('cookie-consent', 'accepted')
+    // Enable analytics
+    if (window['ga-disable-G-XXXXXXXX'] !== undefined) {
+      window['ga-disable-G-XXXXXXXX'] = false
+    }
+    // Reload page to trigger analytics
     setIsVisible(false)
+    window.location.reload()
   }
 
   const handleReject = () => {
     localStorage.setItem('cookie-consent', 'rejected')
+    // Keep analytics disabled
     setIsVisible(false)
   }
+
+  // Hydration safety
+  if (!mounted) return null
 
   if (!isVisible) return null
 
